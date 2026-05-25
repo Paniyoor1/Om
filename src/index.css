@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Custom robust heading overrides for perfect styling */
+#rich-editor-sheet-body h1,
+.prose h1 {
+  font-size: 2.25rem !important;
+  font-weight: 800 !important;
+  color: inherit;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+  line-height: 1.25 !important;
+}
+
+#rich-editor-sheet-body h2,
+.prose h2 {
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: inherit;
+  margin-top: 1.25rem !important;
+  margin-bottom: 0.5rem !important;
+  line-height: 1.3 !important;
+}
+
+#rich-editor-sheet-body p {
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.prose p,
+.prose li,
+.prose blockquote {
+  font-size: inherit !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  margin-bottom: 1.25rem !important;
+}

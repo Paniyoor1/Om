@@ -1,0 +1,8 @@
+{
+  "name": "Writings Portal",
+  "description": "A full-stack writing and reading platform. Admin can write, edit, format, and publish articles with word sheet options. Readers can view, search in Kannada, Sanskrit, or English, and customize their text viewing styles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

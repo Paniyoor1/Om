@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Validation helper
+    function isValidWriting(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 300
+        && data.content is string && data.content.size() <= 1000000
+        && data.published is bool
+        && data.createdAt is int
+        && data.updatedAt is int
+        && data.adminSecret == "1083";
+    }
+
+    // Match learnings matching the writings collection path
+    match /writings/{id} {
+      // Anyone can get or list writings (the server-side API proxy parses authorization and filters out unpublished drafts)
+      allow get, list: if true;
+
+      // Allow create / update if the inputs are fully valid and contain the adminSecret
+      allow create: if isValidWriting(request.resource.data);
+      allow update: if isValidWriting(request.resource.data);
+
+      // Allow delete if the existing record was authenticated
+      allow delete: if resource.data.adminSecret == "1083";
+    }
+  }
+}
